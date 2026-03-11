@@ -1,17 +1,58 @@
 package jm.task.core.jdbc.util;
 
+import jm.task.core.jdbc.model.User;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.cfg.Environment;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
 
 public class Util {
     private static final String URL = "jdbc:mysql://localhost:3306/my_db?useSSL=false&serverTimezone=UTC";
     private static final String USER = "bestuser";
     private static final String PASSWORD = "bestuser";
     private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
+    private static final String DIALECT = "org.hibername.dialect.MySQL8Dialect";
 
     private static Util instance;
     private Connection connection;
+
+    private static final SessionFactory sessionFactory = buildSessionFactory();
+
+    private static Properties getProperties() {
+        Properties settings = new Properties();
+
+        settings.put(Environment.DRIVER, DRIVER);
+        settings.put(Environment.URL, URL);
+        settings.put(Environment.USER, USER);
+        settings.put(Environment.PASS, PASSWORD);
+
+        settings.put(Environment.DIALECT, DIALECT);
+        settings.put(Environment.SHOW_SQL, "true");
+        settings.put(Environment.FORMAT_SQL, "true");
+        settings.put(Environment.CURRENT_SESSION_CONTEXT_CLASS, "thread");
+        settings.put(Environment.POOL_SIZE, "10");
+        return settings;
+    }
+
+    private static SessionFactory buildSessionFactory() {
+        try {
+            Properties settings = getProperties();
+            Configuration configuration = new Configuration();
+            configuration.setProperties(settings);
+            configuration.addAnnotatedClass(User.class);
+            return configuration.buildSessionFactory();
+        } catch (Throwable e) {
+            throw new ExceptionInInitializerError("При создании SessionFactory произошла ошибка " + e);
+        }
+    }
+
+    public static SessionFactory getSessionFactory() {
+        return sessionFactory;
+    }
 
     private Util() {
         try {
