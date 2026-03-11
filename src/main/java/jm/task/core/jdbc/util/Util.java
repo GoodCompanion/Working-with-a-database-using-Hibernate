@@ -31,8 +31,8 @@ public class Util {
         settings.put(Environment.PASS, PASSWORD);
 
         settings.put(Environment.DIALECT, DIALECT);
-        settings.put(Environment.SHOW_SQL, "true");
-        settings.put(Environment.FORMAT_SQL, "true");
+        settings.put(Environment.SHOW_SQL, "false");
+        settings.put(Environment.FORMAT_SQL, "false");
         settings.put(Environment.CURRENT_SESSION_CONTEXT_CLASS, "thread");
         settings.put(Environment.POOL_SIZE, "10");
         return settings;
