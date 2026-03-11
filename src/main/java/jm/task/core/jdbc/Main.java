@@ -1,17 +1,24 @@
 package jm.task.core.jdbc;
 
+import jm.task.core.jdbc.dao.UserDaoHibernateImpl;
 import jm.task.core.jdbc.dao.UserDaoJDBCImpl;
 
 public class Main {
     public static void main(String[] args) {
-        UserDaoJDBCImpl userDaoJDBC = new UserDaoJDBCImpl();
-        userDaoJDBC.createUsersTable();
-        userDaoJDBC.saveUser("Vladimir", "Kalinin", (byte) 25);;
-        userDaoJDBC.saveUser("Dmitriy", "Pavlenko", (byte) 20);
-        userDaoJDBC.saveUser("Zaur", "Tregulov", (byte) 35);
-        userDaoJDBC.saveUser("Maxim", "Mamedov", (byte) 14);
-        userDaoJDBC.getAllUsers();
-        userDaoJDBC.cleanUsersTable();
-        userDaoJDBC.dropUsersTable();
+//        UserDaoJDBCImpl userDaoJDBC = new UserDaoJDBCImpl();
+//        userDaoJDBC.createUsersTable();
+//        userDaoJDBC.saveUser("Vladimir", "Kalinin", (byte) 25);;
+//        userDaoJDBC.saveUser("Dmitriy", "Pavlenko", (byte) 20);
+//        userDaoJDBC.saveUser("Zaur", "Tregulov", (byte) 35);
+//        userDaoJDBC.saveUser("Maxim", "Mamedov", (byte) 14);
+//        userDaoJDBC.getAllUsers();
+//        userDaoJDBC.cleanUsersTable();
+//        userDaoJDBC.dropUsersTable();
+        System.out.println("Попытка подключения к БД");
+        UserDaoHibernateImpl userDaoHibernate = new UserDaoHibernateImpl();
+        System.out.println("Подключение к БД прошло успешно");
+        System.out.println("Попытка добавить пользователя");
+        userDaoHibernate.saveUser("Artem", "Korotkov", (byte) 27);
+        System.out.println("Пользователь добавлен");
     }
 }
