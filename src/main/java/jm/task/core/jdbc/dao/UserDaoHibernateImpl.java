@@ -92,17 +92,16 @@ public class UserDaoHibernateImpl implements UserDao {
 
     @Override
     public List<User> getAllUsers() {
-        List<User> users = null;
         try (Session session = Util.getSessionFactory().openSession()) {
-            users = session.createQuery("FROM User", User.class).getResultList();
+            return session.createQuery("FROM User", User.class).getResultList();
         } catch (Exception e) {
+            System.out.println("Ошибка при получении пользователей ");
             e.printStackTrace();
+            return new ArrayList<>();
         }
-        return users;
     }
 
     @Override
     public void cleanUsersTable() {
-
     }
 }
