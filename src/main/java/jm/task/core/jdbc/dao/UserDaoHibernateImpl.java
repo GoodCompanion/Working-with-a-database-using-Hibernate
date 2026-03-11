@@ -94,7 +94,9 @@ public class UserDaoHibernateImpl implements UserDao {
     public List<User> getAllUsers() {
         try (Session session = Util.getSessionFactory().openSession()) {
             List<User> userList = session.createQuery("FROM User", User.class).getResultList();
-            System.out.println("Получено пользователей: " + userList.size());
+            for (User user : userList) {
+                System.out.println(user);
+            }
             return userList;
         } catch (Exception e) {
             System.out.println("Ошибка при получении пользователей ");
