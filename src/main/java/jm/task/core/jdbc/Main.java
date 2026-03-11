@@ -17,8 +17,15 @@ public class Main {
         System.out.println("Попытка подключения к БД");
         UserDaoHibernateImpl userDaoHibernate = new UserDaoHibernateImpl();
         System.out.println("Подключение к БД прошло успешно");
+        System.out.println("Попытка создать БД");
+        userDaoHibernate.createUsersTable();
         System.out.println("Попытка добавить пользователя");
-        userDaoHibernate.saveUser("Artem", "Korotkov", (byte) 27);
-        System.out.println("Пользователь добавлен");
+        userDaoHibernate.saveUser("Ivan", "Ivanov", (byte) 27);
+        userDaoHibernate.saveUser("Maxim", "Maximov", (byte) 19);
+        userDaoHibernate.saveUser("Vladimir", "Vladimirov", (byte) 24);
+        userDaoHibernate.saveUser("Denis", "Denisov", (byte) 37);
+        System.out.println("Попытка удалить БД");
+        userDaoHibernate.dropUsersTable();
+
     }
 }

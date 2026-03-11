@@ -9,18 +9,33 @@ import java.util.List;
 
 public class UserDaoHibernateImpl implements UserDao {
     public UserDaoHibernateImpl() {
-
     }
 
 
     @Override
     public void createUsersTable() {
-
+        try (Session session = Util.getSessionFactory().openSession()) {
+            Transaction transaction = session.beginTransaction();
+            String createTableSQL = "CREATE TABLE IF NOT EXISTS users (id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(100) NOT NULL, last_name VARCHAR(100) NOT NULL, age INT)";
+            session.createNativeQuery(createTableSQL).executeUpdate();
+            transaction.commit();
+            System.out.println("Таблица успешно создана");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void dropUsersTable() {
-
+        try (Session session = Util.getSessionFactory().openSession()) {
+            Transaction transaction = session.beginTransaction();
+            String dropTableSQL = "DROP TABLE IF EXISTS users";
+            session.createNativeQuery(dropTableSQL).executeUpdate();
+            transaction.commit();
+            System.out.println("Таблица успешно удалена");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -35,6 +50,7 @@ public class UserDaoHibernateImpl implements UserDao {
                 user.setAge(age);
                 session.save(user);
                 transaction.commit();
+                System.out.println("User с именем - " + name + " добавлен в базу данных");
             } catch (Exception e) {
                 if (transaction != null) {
                     transaction.rollback();
