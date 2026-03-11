@@ -2,6 +2,10 @@ package jm.task.core.jdbc;
 
 import jm.task.core.jdbc.dao.UserDaoHibernateImpl;
 import jm.task.core.jdbc.dao.UserDaoJDBCImpl;
+import jm.task.core.jdbc.model.User;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -19,15 +23,17 @@ public class Main {
         System.out.println("Подключение к БД прошло успешно");
         System.out.println("Попытка создать БД");
         userDaoHibernate.createUsersTable();
-        System.out.println("Попытка добавить пользователя");
+//        System.out.println("Попытка добавить пользователя");
 //        userDaoHibernate.saveUser("Ivan", "Ivanov", (byte) 27);
 //        userDaoHibernate.saveUser("Maxim", "Maximov", (byte) 19);
 //        userDaoHibernate.saveUser("Vladimir", "Vladimirov", (byte) 24);
 //        userDaoHibernate.saveUser("Denis", "Denisov", (byte) 37);
 //        System.out.println("Попытка удалить БД");
 //        userDaoHibernate.dropUsersTable();
-        System.out.println("Попытка удалить пользователя по id");
-        userDaoHibernate.removeUserById(1);
-
+//        System.out.println("Попытка удалить пользователя по id");
+//        userDaoHibernate.removeUserById(1);
+        for (User user : userDaoHibernate.getAllUsers()) {
+            System.out.println(user);
+        }
     }
 }
