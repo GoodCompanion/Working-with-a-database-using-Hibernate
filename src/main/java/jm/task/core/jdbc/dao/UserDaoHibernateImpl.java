@@ -93,7 +93,9 @@ public class UserDaoHibernateImpl implements UserDao {
     @Override
     public List<User> getAllUsers() {
         try (Session session = Util.getSessionFactory().openSession()) {
-            return session.createQuery("FROM User", User.class).getResultList();
+            List<User> userList = session.createQuery("FROM User", User.class).getResultList();
+            System.out.println("Получено пользователей: " + userList.size());
+            return userList;
         } catch (Exception e) {
             System.out.println("Ошибка при получении пользователей ");
             e.printStackTrace();
@@ -103,5 +105,23 @@ public class UserDaoHibernateImpl implements UserDao {
 
     @Override
     public void cleanUsersTable() {
+        Session session = null;
+        Transaction transaction = null;
+        try {
+            session = Util.getSessionFactory().openSession();
+            transaction = session.beginTransaction();
+            session.createQuery("DELETE FROM User").executeUpdate();
+            transaction.commit();
+            System.out.println("Все пользователи были удалены");
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+        } finally {
+            if (session != null && session.isOpen()) {
+                session.close();
+            }
+        }
     }
 }

@@ -32,8 +32,10 @@ public class Main {
 //        userDaoHibernate.dropUsersTable();
 //        System.out.println("Попытка удалить пользователя по id");
 //        userDaoHibernate.removeUserById(1);
-        for (User user : userDaoHibernate.getAllUsers()) {
-            System.out.println(user);
-        }
+//        for (User user : userDaoHibernate.getAllUsers()) {
+//            System.out.println(user);
+//        }
+        System.out.println("Попытка удалить всех пользователей");
+        userDaoHibernate.cleanUsersTable();
     }
 }
