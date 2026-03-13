@@ -3,20 +3,22 @@ package jm.task.core.jdbc;
 import jm.task.core.jdbc.dao.UserDaoHibernateImpl;
 import jm.task.core.jdbc.dao.UserDaoJDBCImpl;
 import jm.task.core.jdbc.model.User;
+import jm.task.core.jdbc.service.UserService;
+import jm.task.core.jdbc.service.UserServiceImpl;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        UserDaoHibernateImpl userDaoHibernate = new UserDaoHibernateImpl();
-        userDaoHibernate.createUsersTable();
-        userDaoHibernate.saveUser("Vladimir", "Kalinin", (byte) 25);;
-        userDaoHibernate.saveUser("Dmitriy", "Pavlenko", (byte) 20);
-        userDaoHibernate.saveUser("Zaur", "Tregulov", (byte) 35);
-        userDaoHibernate.saveUser("Maxim", "Mamedov", (byte) 14);
-        userDaoHibernate.getAllUsers();
-        userDaoHibernate.cleanUsersTable();
-        userDaoHibernate.dropUsersTable();
+        UserService userService = new UserServiceImpl();
+        userService.createUsersTable();
+        userService.saveUser("Vladimir", "Kalinin", (byte) 25);;
+        userService.saveUser("Dmitriy", "Pavlenko", (byte) 20);
+        userService.saveUser("Zaur", "Tregulov", (byte) 35);
+        userService.saveUser("Maxim", "Mamedov", (byte) 14);
+        userService.getAllUsers();
+        userService.cleanUsersTable();
+        userService.dropUsersTable();
     }
 }
